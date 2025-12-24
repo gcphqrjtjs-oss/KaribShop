@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <!-- Meta tags pour la compatibilité mobile avancée -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>KARIB SHOP | LE DROP 2026</title>
+    
+    <!-- Scripts et Polices (Nécessite une connexion internet) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@900&family=Space+Grotesk:wght@300;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #ffffff;
+            --accent: #ff5c00;
+            --bg: #000000;
+            --whatsapp: #25D366;
+            --snapchat: #FFFC00;
+            --gold: #FFD700;
+        }
+
+        /* Optimisation globale */
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--bg);
+            color: var(--primary);
+            margin: 0;
+            overflow-x: hidden;
+            width: 100%;
+            padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3%3Ffilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/feTurbulence%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        .font-art { font-family: 'Unbounded', sans-serif; }
+
+        /* Centrage forcé pour PC et Mobile */
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center; /* Centrage horizontal */
+            position: relative;
+            padding: 5rem 1.5rem;
+            width: 100%;
+            text-align: center; /* Texte au milieu par défaut */
+        }
+
+        .container-custom {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Titres responsifs fluides */
+        .hero-title {
+            font-size: clamp(3rem, 15vw, 10rem);
+            line-height: 0.85;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            letter-spacing: -0.05em;
+        }
+
+        .timer-display {
+            font-size: clamp(1.8rem, 8vw, 5.5rem);
+            font-weight: 900;
+            color: var(--accent);
+            letter-spacing: -0.02em;
+        }
+
+        .glass-card {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 12px;
+            padding: 2rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .giveaway-card {
+            border: 2px dashed var(--gold);
+            background: rgba(255, 215, 0, 0.05);
+            padding: 2.5rem;
+            border-radius: 16px;
+            margin: 0 auto;
+            max-width: 600px;
+        }
+
+        .btn-social {
+            min-height: 65px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+        }
+
+        .btn-social:hover {
+            transform: translateY(-3px);
+            filter: brightness(1.15);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+        }
+
+        .shape {
+            position: absolute;
+            filter: blur(100px);
+            z-index: -1;
+            opacity: 0.2;
+            pointer-events: none;
+            border-radius: 50%;
+        }
+
+        .shape-1 { width: 400px; height: 400px; background: #0047ff; top: 10%; left: 10%; }
+        .shape-2 { width: 500px; height: 500px; background: var(--accent); bottom: 10%; right: 10%; }
+
+        @media (min-width: 1024px) {
+            .grid-desktop-center {
+                display: grid;
+                grid-template-columns: 1.2fr 0.8fr;
+                gap: 4rem;
+                align-items: stretch;
+                text-align: left; /* Réalignement gauche pour les colonnes PC */
+            }
+            .giveaway-card { margin: 0; }
+            .section-title-pc { font-size: 7rem; }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translate(-50%, 0);}
+            40% {transform: translate(-50%, -10px);}
+            60% {transform: translate(-50%, -5px);}
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SECTION 1 : ACCUEIL & TIMER -->
+    <section class="border-b border-white/10">
+        <div class="shape shape-1"></div>
+        <div class="container-custom flex flex-col items-center">
+            
+            <div class="mb-10 flex flex-col items-center gap-4">
+                <span class="bg-white text-black font-art text-[10px] md:text-xs px-6 py-2 uppercase tracking-widest font-bold">
+                    L'ALTERNATIVE 971
+                </span>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <span class="text-[--accent] text-[10px] md:text-xs font-bold uppercase tracking-widest border border-[--accent] px-4 py-1">
+                        Avant-première : 31 Déc.
+                    </span>
+                    <span class="bg-[--gold] text-black text-[10px] md:text-xs font-bold uppercase tracking-widest px-4 py-1">
+                        1 GAGNANT UNIQUE
+                    </span>
+                </div>
+            </div>
+
+            <h1 class="hero-title font-art">
+                KARIB<br>SHOP
+            </h1>
+
+            <div class="bg-black/40 p-8 md:p-12 rounded-3xl backdrop-blur-xl border border-white/10 w-full max-w-2xl shadow-2xl">
+                <span class="text-[10px] md:text-xs uppercase tracking-[0.4em] mb-6 block opacity-60 font-bold">Ouverture Officielle : 01 Mars 2026</span>
+                <div id="countdown" class="timer-display font-art">00:00:00:00</div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 opacity-30 hidden md:block" style="animation: bounce 2s infinite">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M7 13l5 5 5-5M7 6l5 5 5-5"/></svg>
+        </div>
+    </section>
+
+    <!-- SECTION 2 : CONCOURS ET LIENS -->
+    <section class="border-b border-white/10">
+        <div class="shape shape-2"></div>
+        <div class="container-custom">
+            <div class="grid-desktop-center">
+                
+                <!-- Bloc Concours -->
+                <div class="space-y-10">
+                    <h2 class="font-art text-5xl md:text-7xl lg:text-8xl leading-none uppercase">
+                        REJOINS<br>
+                        <span class="text-[--accent]">L'ÉLITE</span>
+                    </h2>
+                    
+                    <div class="giveaway-card">
+                        <div class="flex items-center gap-4 mb-6">
+                            <span class="text-[--gold] text-3xl">✦</span>
+                            <p class="text-lg font-black text-[--gold] uppercase tracking-widest">Jeu Concours</p>
+                        </div>
+                        <div class="space-y-6 text-base md:text-lg leading-relaxed">
+                            <p class="opacity-90">Tentez de remporter l'ensemble exclusif du premier drop avant tout le monde.</p>
+                            <div class="space-y-4 bg-black/40 p-6 rounded-xl border border-white/10 text-left">
+                                <div class="flex gap-4"><span class="text-[--gold] font-art">01</span> <p>Partage le lien de ce site.</p></div>
+                                <div class="flex gap-4"><span class="text-[--gold] font-art">02</span> <p>Envoie <span class="text-[--gold] font-bold">"Je participe"</span> en DM.</p></div>
+                                <div class="flex gap-4"><span class="text-[--gold] font-art">03</span> <p>Si tu reçois un <span class="bg-[--gold] text-black px-1 font-bold">CODE</span>, c'est gagné.</p></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <a href="https://wa.me/590691243889?text=Bonjour%2C%20je%20participe" target="_blank" class="btn-social bg-[--whatsapp] text-black shadow-lg">
+                            WHATSAPP
+                        </a>
+                        <a href="https://www.snapchat.com/add/Karibshop" target="_blank" class="btn-social bg-[--snapchat] text-black shadow-lg">
+                            SNAPCHAT
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Bloc Agenda -->
+                <div class="glass-card mt-12 lg:mt-0">
+                    <h3 class="font-art text-xl uppercase text-[--accent] border-b border-white/10 pb-6 mb-8">Agenda du Drop</h3>
+                    <div class="space-y-12">
+                        <div class="flex items-center lg:flex-col lg:text-center gap-6">
+                            <div class="w-14 h-14 rounded-full border-2 border-[--gold] flex items-center justify-center text-[--gold] font-bold text-xl shadow-[0_0_20px_rgba(255,215,0,0.2)]">★</div>
+                            <div>
+                                <p class="font-bold uppercase text-[--gold] text-lg">Maintenant</p>
+                                <p class="text-sm opacity-60">Concours ouvert : 1 gagnant.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center lg:flex-col lg:text-center gap-6">
+                            <div class="w-14 h-14 rounded-full border-2 border-white/20 flex items-center justify-center font-bold text-xl">31</div>
+                            <div>
+                                <p class="font-bold uppercase text-lg">31 Décembre</p>
+                                <p class="text-sm opacity-60">Avant-première VIP.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center lg:flex-col lg:text-center gap-6">
+                            <div class="w-14 h-14 rounded-full border-2 border-white/20 flex items-center justify-center font-bold text-xl">01</div>
+                            <div>
+                                <p class="font-bold uppercase text-lg">01 Mars</p>
+                                <p class="text-sm opacity-60">Vente publique.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3 : ADN -->
+    <section class="container-custom py-24">
+        <div class="text-center mb-16 md:mb-24">
+            <h2 class="font-art text-5xl md:text-8xl uppercase mb-8">
+                NOTRE<br><span class="text-[--accent]">MISSION</span>
+            </h2>
+            <div class="w-32 h-1.5 bg-[--accent] mx-auto"></div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="glass-card p-10 hover:border-[--accent] transition-all">
+                <div class="text-[--accent] text-5xl font-art mb-6">01</div>
+                <h4 class="font-art text-lg uppercase mb-4">La Proximité</h4>
+                <p class="opacity-60 leading-relaxed">Stock basé en Guadeloupe pour une livraison ultra-rapide sans les taxes surprises.</p>
+            </div>
+            <div class="glass-card p-10 hover:border-[--accent] transition-all">
+                <div class="text-[--accent] text-5xl font-art mb-6">02</div>
+                <h4 class="font-art text-lg uppercase mb-4">Le Prix Juste</h4>
+                <p class="opacity-60 leading-relaxed">Le meilleur du streetwear premium à un prix adapté au marché local.</p>
+            </div>
+            <div class="glass-card p-10 hover:border-[--accent] transition-all">
+                <div class="text-[--accent] text-5xl font-art mb-6">03</div>
+                <h4 class="font-art text-lg uppercase mb-4">L'Identité</h4>
+                <p class="opacity-60 leading-relaxed">Une marque faite par nous, pour nous. Représente le 971 avec fierté.</p>
+            </div>
+        </div>
+
+        <footer class="mt-24 pt-12 border-t border-white/10 opacity-40 text-center">
+            <p class="font-art text-[10px] tracking-[0.5em] uppercase mb-4">Karib Shop © 2026</p>
+            <p class="text-[9px] uppercase tracking-widest">Guadeloupe • Streetwear Authentique</p>
+        </footer>
+    </section>
+
+    <script>
+        const targetDate = new Date("March 1, 2026 00:00:00").getTime();
+        const timerElement = document.getElementById('countdown');
+
+        function updateTimer() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance < 0) {
+                timerElement.textContent = "SHOP OUVERT";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            timerElement.textContent = 
+                `${days.toString().padStart(2, '0')}:${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        setInterval(updateTimer, 1000);
+        updateTimer();
+    </script>
+</body>
+</html>
